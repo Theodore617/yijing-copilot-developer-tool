@@ -1,0 +1,106 @@
+{
+  "name": "yijing-copilot-developer-tool",
+  "displayName": "易经开发者助手",
+  "publisher": "copilot-team",
+  "version": "0.0.1",
+  "description": "基于 VS Code 的专业易经预测工具，面向开发者决策与项目规划。",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Productivity"
+  ],
+  "activationEvents": [
+    "onCommand:yijing.startCast",
+    "onCommand:yijing.manualCast",
+    "onCommand:yijing.generateDecision",
+    "onCommand:yijing.exportResult",
+    "onCommand:yijing.clearHistory",
+    "onView:yijingSidebarView"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.16.19",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.6.0",
+    "vscode": "^1.80.0"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "yijing.startCast",
+        "title": "易经：六爻硬币起卦"
+      },
+      {
+        "command": "yijing.manualCast",
+        "title": "易经：手动起卦"
+      },
+      {
+        "command": "yijing.generateDecision",
+        "title": "易经：生成决策建议"
+      },
+      {
+        "command": "yijing.exportResult",
+        "title": "易经：导出预测结果"
+      },
+      {
+        "command": "yijing.clearHistory",
+        "title": "易经：清空历史记录"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "yijingContainer",
+          "title": "易经",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "yijingContainer": [
+        {
+          "id": "yijingSidebarView",
+          "name": "易经预测"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "yijing.startCast",
+        "key": "ctrl+alt+y",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "yijing.generateDecision",
+        "key": "ctrl+alt+g",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "yijing.startCast"
+        },
+        {
+          "command": "yijing.manualCast"
+        },
+        {
+          "command": "yijing.generateDecision"
+        },
+        {
+          "command": "yijing.exportResult"
+        },
+        {
+          "command": "yijing.clearHistory"
+        }
+      ]
+    }
+  }
+}
